@@ -1,0 +1,26 @@
+# Node
+node_modules/
+dist/
+*.local
+*.tsbuildinfo
+# compiled vite config (only the .ts is source)
+vite.config.js
+vite.config.d.ts
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Env / secrets
+.env
+.env.*
+!.env.example
+
+# OS
+.DS_Store
+Thumbs.db
+
+# avatar backups (keep the active avatar.glb only)
+apps/web/public/avatar-*.glb

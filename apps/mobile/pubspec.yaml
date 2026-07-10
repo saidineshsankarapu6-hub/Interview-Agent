@@ -1,0 +1,40 @@
+name: interview_agent
+description: AI Interview Agent (Flutter Android) — talks to the same backend as the web app.
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: '>=3.3.0 <4.0.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+  webview_flutter: ^4.7.0
+  webview_flutter_android: ^3.16.0
+  web_socket_channel: ^3.0.1
+  record: ^6.0.0
+  http: ^1.2.2
+  permission_handler: ^11.3.1
+  path_provider: ^2.1.4
+  shared_preferences: ^2.3.2
+  file_picker: ^8.1.2
+  audioplayers: ^6.1.0
+  # Pinned: 0.12.12 uses onSurfaceAvailable() which needs Flutter 3.29+.
+  # 0.12.5 uses onSurfaceCreated() and builds on Flutter 3.24. If you upgrade
+  # Flutter to 3.29+, you can move this back to ^0.12.12 for the latest fixes.
+  flutter_webrtc: 0.12.5
+
+dev_dependencies:
+  flutter_lints: ^4.0.0
+  flutter_launcher_icons: ^0.14.1
+
+flutter:
+  uses-material-design: true
+
+flutter_launcher_icons:
+  android: true
+  ios: false
+  image_path: "assets/icon/icon.png"
+  adaptive_icon_background: "assets/icon/background.png"
+  adaptive_icon_foreground: "assets/icon/foreground.png"
+  min_sdk_android: 21

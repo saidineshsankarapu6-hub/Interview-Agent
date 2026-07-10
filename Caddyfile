@@ -1,0 +1,49 @@
+# ============================================================================
+# HTTPS reverse proxy for the Interview Agent.
+#
+# Caddy terminates TLS and serves BOTH the built UI and the API on one origin,
+# so the microphone works (secure context) with no CORS or mixed-content issues.
+#
+# Pick ONE of the two server blocks below.
+# ============================================================================
+
+# ---------------------------------------------------------------------------
+# OPTION A (recommended): a real domain -> automatic, trusted HTTPS.
+# Get a FREE subdomain at https://www.duckdns.org and point it at 37.27.53.14,
+# then replace the name below. No browser warnings.
+# ---------------------------------------------------------------------------
+interview-train.duckdns.org {
+	encode zstd gzip
+
+	# API + WebSocket -> FastAPI backend (running locally; see DEPLOY.md)
+	@backend path /api/* /ws/*
+	handle @backend {
+		reverse_proxy 127.0.0.1:8016
+	}
+
+	# Everything else -> the built single-page app
+	handle {
+		root * /home/fisec/voice_agent/apps/web/dist
+		try_files {path} /index.html
+		file_server
+	}
+}
+
+# ---------------------------------------------------------------------------
+# OPTION B: bare IP, self-signed cert (works, but the browser warns once and
+# you click "Advanced -> proceed"). Use only if you don't have a domain.
+# Comment out Option A above and uncomment this.
+# ---------------------------------------------------------------------------
+# https://37.27.53.14 {
+# 	tls internal
+# 	encode zstd gzip
+# 	@backend path /api/* /ws/*
+# 	handle @backend {
+# 		reverse_proxy 127.0.0.1:8016
+# 	}
+# 	handle {
+# 		root * /home/fisec/voice_agent/apps/web/dist
+# 		try_files {path} /index.html
+# 		file_server
+# 	}
+# }

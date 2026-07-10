@@ -1,0 +1,147 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  background: #070a12;
+  color: #e2e8f0;
+  font-family: "Inter", system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Ambient aurora backdrop used behind full-screen pages. Blobs are fixed to the
+   viewport so they don't interfere with the page's own scrolling. */
+.aurora {
+  position: relative;
+  isolation: isolate;
+}
+.aurora::before,
+.aurora::after {
+  content: "";
+  position: fixed;
+  z-index: -1;
+  filter: blur(90px);
+  opacity: 0.5;
+  border-radius: 9999px;
+  pointer-events: none;
+}
+.aurora::before {
+  width: 46rem;
+  height: 46rem;
+  top: -18rem;
+  left: -10rem;
+  background: radial-gradient(circle at 30% 30%, #6366f1, transparent 60%);
+  animation: aurora-1 18s ease-in-out infinite;
+}
+.aurora::after {
+  width: 40rem;
+  height: 40rem;
+  bottom: -16rem;
+  right: -8rem;
+  background: radial-gradient(circle at 70% 70%, #d946ef, transparent 60%);
+  animation: aurora-2 22s ease-in-out infinite;
+}
+
+@keyframes aurora-1 {
+  0%,
+  100% {
+    transform: translate(0, 0) scale(1);
+  }
+  50% {
+    transform: translate(6%, 8%) scale(1.15);
+  }
+}
+@keyframes aurora-2 {
+  0%,
+  100% {
+    transform: translate(0, 0) scale(1.1);
+  }
+  50% {
+    transform: translate(-8%, -6%) scale(1);
+  }
+}
+
+/* Glassmorphism card. */
+.glass {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.02));
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  backdrop-filter: blur(14px);
+  box-shadow: 0 18px 50px -20px rgba(0, 0, 0, 0.7);
+}
+
+/* Gradient hairline border on hover (cards). */
+.ring-glow {
+  transition: box-shadow 0.25s ease, border-color 0.25s ease, transform 0.25s ease;
+}
+.ring-glow:hover {
+  border-color: rgba(129, 140, 248, 0.55);
+  box-shadow: 0 0 0 1px rgba(129, 140, 248, 0.35), 0 24px 60px -24px rgba(99, 102, 241, 0.5);
+  transform: translateY(-2px);
+}
+
+/* Gradient text. */
+.text-gradient {
+  background: linear-gradient(100deg, #a5b4fc, #e9d5ff 45%, #f0abfc);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Primary gradient button with glow. */
+.btn-gradient {
+  background-image: linear-gradient(100deg, #6366f1, #8b5cf6 50%, #d946ef);
+  box-shadow: 0 10px 30px -8px rgba(124, 58, 237, 0.6);
+  transition: filter 0.2s ease, transform 0.1s ease, box-shadow 0.2s ease;
+}
+.btn-gradient:hover {
+  filter: brightness(1.08);
+  box-shadow: 0 14px 38px -8px rgba(124, 58, 237, 0.75);
+}
+.btn-gradient:active {
+  transform: translateY(1px);
+}
+
+/* Speaking "equalizer" bars for the meeting view. */
+@keyframes eq {
+  0%,
+  100% {
+    transform: scaleY(0.3);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+.eq-bar {
+  width: 3px;
+  height: 14px;
+  border-radius: 2px;
+  transform-origin: bottom;
+  animation: eq 0.7s ease-in-out infinite;
+}
+
+/* Slim, themed scrollbars. */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(148, 163, 184, 0.25) transparent;
+}
+*::-webkit-scrollbar {
+  width: 9px;
+  height: 9px;
+}
+*::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.22);
+  border-radius: 9999px;
+  border: 2px solid transparent;
+  background-clip: content-box;
+}
+*::-webkit-scrollbar-thumb:hover {
+  background: rgba(148, 163, 184, 0.4);
+  background-clip: content-box;
+}
